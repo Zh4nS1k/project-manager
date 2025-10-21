@@ -1,0 +1,294 @@
+{
+  "info": {
+    "name": "GraphQL Projects API",
+    "_postman_id": "8d2c2b73-b9dc-43e7-9273-a28f4f631e1e",
+    "description": "Requests covering the GraphQL Projects API: health check endpoint plus queries and mutations for users, projects, and tasks.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "userId",
+      "value": "replace-with-user-id"
+    },
+    {
+      "key": "projectId",
+      "value": "replace-with-project-id"
+    },
+    {
+      "key": "taskId",
+      "value": "replace-with-task-id"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET Health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Query Users",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetUsers($limit: Int, $offset: Int) {\\n    users(limit: $limit, offset: $offset) {\\n      items {\\n        _id\\n        email\\n        name\\n        role\\n        isActive\\n        avatarUrl\\n        createdAt\\n        updatedAt\\n      }\\n      page {\\n        limit\\n        offset\\n        total\\n      }\\n    }\\n  }\",\n  \"variables\": {\n    \"limit\": 20,\n    \"offset\": 0\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreateUser($input: CreateUserInput!) {\\n    createUser(input: $input) {\\n      _id\\n      email\\n      name\\n      role\\n      isActive\\n      avatarUrl\\n      createdAt\\n      updatedAt\\n    }\\n  }\",\n  \"variables\": {\n    \"input\": {\n      \"email\": \"demo-user@example.com\",\n      \"name\": \"Demo User\",\n      \"role\": \"USER\",\n      \"isActive\": true,\n      \"avatarUrl\": null\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation UpdateUser($id: ID!, $input: UpdateUserInput!) {\\n    updateUser(id: $id, input: $input) {\\n      _id\\n      email\\n      name\\n      role\\n      isActive\\n      avatarUrl\\n      createdAt\\n      updatedAt\\n    }\\n  }\",\n  \"variables\": {\n    \"id\": \"{{userId}}\",\n    \"input\": {\n      \"name\": \"Updated User\",\n      \"role\": \"ADMIN\",\n      \"isActive\": true,\n      \"avatarUrl\": null\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation DeleteUser($id: ID!) {\\n    deleteUser(id: $id)\\n  }\",\n  \"variables\": {\n    \"id\": \"{{userId}}\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Query Projects",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetProjects($q: String, $status: ProjectStatus, $limit: Int, $offset: Int) {\\n    projects(q: $q, status: $status, limit: $limit, offset: $offset) {\\n      items {\\n        _id\\n        name\\n        description\\n        status\\n        ownerId\\n        memberIds\\n        createdAt\\n        updatedAt\\n        owner {\\n          _id\\n          name\\n          email\\n        }\\n        members {\\n          _id\\n          name\\n          email\\n        }\\n      }\\n      page {\\n        limit\\n        offset\\n        total\\n      }\\n    }\\n  }\",\n  \"variables\": {\n    \"q\": null,\n    \"status\": null,\n    \"limit\": 20,\n    \"offset\": 0\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        },
+        {
+          "name": "Query Project By Id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetProject($id: ID!) {\\n    project(id: $id) {\\n      _id\\n      name\\n      description\\n      status\\n      ownerId\\n      memberIds\\n      createdAt\\n      updatedAt\\n      owner {\\n        _id\\n        name\\n        email\\n      }\\n      members {\\n        _id\\n        name\\n        email\\n      }\\n    }\\n  }\",\n  \"variables\": {\n    \"id\": \"{{projectId}}\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreateProject($input: CreateProjectInput!) {\\n    createProject(input: $input) {\\n      _id\\n      name\\n      description\\n      status\\n      ownerId\\n      memberIds\\n      createdAt\\n      updatedAt\\n    }\\n  }\",\n  \"variables\": {\n    \"input\": {\n      \"name\": \"Demo Project\",\n      \"description\": \"Created from Postman\",\n      \"ownerId\": \"{{userId}}\",\n      \"status\": \"ACTIVE\",\n      \"memberIds\": [\n        \"{{userId}}\"\n      ]\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation UpdateProject($id: ID!, $input: UpdateProjectInput!) {\\n    updateProject(id: $id, input: $input) {\\n      _id\\n      name\\n      description\\n      status\\n      ownerId\\n      memberIds\\n      createdAt\\n      updatedAt\\n    }\\n  }\",\n  \"variables\": {\n    \"id\": \"{{projectId}}\",\n    \"input\": {\n      \"name\": \"Updated Project\",\n      \"description\": \"Updated from Postman\",\n      \"status\": \"ARCHIVED\",\n      \"memberIds\": [\n        \"{{userId}}\"\n      ]\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation DeleteProject($id: ID!) {\\n    deleteProject(id: $id)\\n  }\",\n  \"variables\": {\n    \"id\": \"{{projectId}}\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Query Tasks",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetTasks($projectId: ID, $status: TaskStatus, $assigneeId: ID, $dueFrom: Date, $dueTo: Date, $limit: Int, $offset: Int) {\\n    tasks(projectId: $projectId, status: $status, assigneeId: $assigneeId, dueFrom: $dueFrom, dueTo: $dueTo, limit: $limit, offset: $offset) {\\n      items {\\n        _id\\n        projectId\\n        title\\n        status\\n        assigneeId\\n        dueDate\\n        createdAt\\n        updatedAt\\n        project {\\n          _id\\n          name\\n        }\\n        assignee {\\n          _id\\n          name\\n          email\\n        }\\n      }\\n      page {\\n        limit\\n        offset\\n        total\\n      }\\n    }\\n  }\",\n  \"variables\": {\n    \"projectId\": \"{{projectId}}\",\n    \"status\": null,\n    \"assigneeId\": null,\n    \"dueFrom\": null,\n    \"dueTo\": null,\n    \"limit\": 20,\n    \"offset\": 0\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        },
+        {
+          "name": "Query Task By Id",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"query GetTask($id: ID!) {\\n    task(id: $id) {\\n      _id\\n      projectId\\n      title\\n      status\\n      assigneeId\\n      dueDate\\n      createdAt\\n      updatedAt\\n      project {\\n        _id\\n        name\\n      }\\n      assignee {\\n        _id\\n        name\\n        email\\n      }\\n    }\\n  }\",\n  \"variables\": {\n    \"id\": \"{{taskId}}\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        },
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation CreateTask($input: CreateTaskInput!) {\\n    createTask(input: $input) {\\n      _id\\n      projectId\\n      title\\n      status\\n      assigneeId\\n      dueDate\\n      createdAt\\n      updatedAt\\n    }\\n  }\",\n  \"variables\": {\n    \"input\": {\n      \"projectId\": \"{{projectId}}\",\n      \"title\": \"Demo Task\",\n      \"status\": \"TODO\",\n      \"assigneeId\": \"{{userId}}\",\n      \"dueDate\": \"2025-01-01T00:00:00.000Z\"\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation UpdateTask($id: ID!, $input: UpdateTaskInput!) {\\n    updateTask(id: $id, input: $input) {\\n      _id\\n      projectId\\n      title\\n      status\\n      assigneeId\\n      dueDate\\n      createdAt\\n      updatedAt\\n    }\\n  }\",\n  \"variables\": {\n    \"id\": \"{{taskId}}\",\n    \"input\": {\n      \"title\": \"Updated Task\",\n      \"status\": \"IN_PROGRESS\",\n      \"assigneeId\": \"{{userId}}\",\n      \"dueDate\": \"2025-02-01T00:00:00.000Z\"\n    }\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"query\": \"mutation DeleteTask($id: ID!) {\\n    deleteTask(id: $id)\\n  }\",\n  \"variables\": {\n    \"id\": \"{{taskId}}\"\n  }\n}"
+            },
+            "url": "{{baseUrl}}/graphql"
+          }
+        }
+      ]
+    }
+  ]
+}

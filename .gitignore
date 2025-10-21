@@ -1,0 +1,78 @@
+# =========================
+# === Node / Express ===
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+pnpm-lock.yaml
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+
+# PM2 logs
+.pids
+logs/
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage / test
+coverage/
+.nyc_output/
+jest-test-results.json
+
+# =========================
+# === Angular Frontend ===
+# =========================
+# Angular build output
+/dist/
+/out-tsc/
+/tmp/
+/.angular/
+/.angular/cache/
+
+# IDE config
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Environment files (Angular)
+src/environments/environment.ts
+src/environments/environment.prod.ts
+src/environments/environment.*.ts
+
+# =========================
+# === OS / Editor ===
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# === Misc ===
+# =========================
+*.swp
+*.swo
+*.bak
+*.tmp
+*.orig
+
+# =========================
+# === Docker ===
+# =========================
+/docker-compose.override.yml
+/.env.docker
+/.docker/
+*.tar
+
+# =========================
+# === Mongo Data (if local) ===
+# =========================
+/data/db/
+/dump/
